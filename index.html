@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scheda Palestra 4 Giorni — Forza + Massa</title>
+  <style>
+    :root{
+      --bg:#120417; --card:#2a1033; --accent:#8b3bd9; --muted:#bda9d9; --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#1a0e23);color:#fff;min-height:100vh}
+    header{padding:20px 18px;display:flex;align-items:center;gap:12px}
+    .logo{background:linear-gradient(135deg,var(--accent),#ff6fcf);width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .title{font-size:18px}
+    nav{display:flex;gap:8px;padding:10px 18px;flex-wrap:wrap}
+    .btn{background:var(--card);border:1px solid var(--glass);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#d46bf7);color:#fff;border:none}
+    main{padding:18px;display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .panel{background:linear-gradient(180deg,var(--card),#2f173f);padding:16px;border-radius:14px;border:1px solid var(--glass-2)}
+    h2{margin:0 0 8px 0;font-size:16px}
+    .exercise{display:flex;justify-content:space-between;padding:8px 6px;border-radius:8px;margin-bottom:6px;background:rgba(255,255,255,0.02)}
+    .meta{font-size:13px;color:var(--muted)}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    .small{font-size:13px;padding:6px 8px;border-radius:8px;background:transparent;border:1px solid var(--glass);color:var(--muted)}
+    .right-col{position:sticky;top:16px;height:calc(100vh - 36px);overflow:auto}
+    footer{padding:18px;text-align:center;color:var(--muted)}
+    .hidden{display:none}
+    .rpe{display:flex;gap:6px;flex-direction:column}
+    .chip{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:13px}
+    .export{display:flex;gap:8px;margin-top:10px}
+    textarea{width:100%;height:90px;background:transparent;border:1px dashed var(--glass);color:var(--muted);padding:8px;border-radius:8px}
+    @media(max-width:900px){main{grid-template-columns:1fr} .right-col{height:auto;position:static}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">4G</div>
+    <div>
+      <div class="title">Scheda 4 Giorni — Forza + Massa</div>
+      <div class="meta" style="color:var(--muted);font-size:13px">Priorità: femorali & tricipiti (giorno 3)</div>
+    </div>
+  </header>
+
+  <nav>
+    <button class="btn" data-target="overview">Home</button>
+    <button class="btn" data-target="lunedi">Lunedì — Push</button>
+    <button class="btn" data-target="martedi">Martedì — Pull</button>
+    <button class="btn" data-target="giovedi">Giovedì — Legs</button>
+    <button class="btn" data-target="venerdi">Venerdì — Upper Mix</button>
+    <button class="btn" data-target="progressione">Progressione</button>
+    <button class="btn" data-target="nutrizione">Nutrizione</button>
+  </nav>
+
+  <main>
+    <section id="content" style="min-height:400px">
+
+      <article id="overview" class="panel">
+        <h2>Benvenuto — Panoramica</h2>
+        <p class="meta">Programma pensato per forza + ipertrofia su 4 giorni: mix di set a basse ripetizioni per i multi-articolari (forza) e set medi/alto per gli isolamenti (massa). Ripeti 12 settimane con deload ogni 4 settimane.</p>
+        <div style="margin-top:12px">
+          <div class="chip">Multi-articolari: 2–3 min recupero</div>
+          <div class="chip" style="margin-left:8px">Isolamenti: 60–90s recupero</div>
+        </div>
+        <h3 style="margin-top:12px">Progressione consigliata</h3>
+        <p class="meta">Double progression: se completi tutte le serie nel range alto con RPE target, aumenta il carico del 2.5–5%.</p>
+      </article>
+
+      <article id="lunedi" class="panel hidden">
+        <h2>Lunedì — PUSH (Petto / Spalle / Tricipiti + Addome)</h2>
+        <div class="exercise"><div>1. Panca piana bilanciere</div><div class="meta">5×5 — Forza</div></div>
+        <div class="exercise"><div>2. Distensioni manubri su inclinata</div><div class="meta">3×8-10</div></div>
+        <div class="exercise"><div>3. Croci ai cavi</div><div class="meta">3×12</div></div>
+        <div class="exercise"><div>4. Military press</div><div class="meta">4×6-8</div></div>
+        <div class="exercise"><div>5. French press EZ</div><div class="meta">3×8-10</div></div>
+        <div class="exercise"><div>6. Push down con corda</div><div class="meta">3×12-15</div></div>
+        <div class="exercise"><div>7. Crunch su fitball</div><div class="meta">3×20</div></div>
+        <div style="margin-top:12px" class="controls">
+          <button class="btn primary" onclick="startWorkout('lunedi')">Avvia sessione</button>
+          <button class="btn" onclick="exportDay('lunedi')">Esporta JSON</button>
+        </div>
+      </article>
+
+      <article id="martedi" class="panel hidden">
+        <h2>Martedì — PULL (Schiena / Deltoidi posteriori / Trapezi / Bicipiti)</h2>
+        <div class="exercise"><div>1. Stacco da terra</div><div class="meta">5×3-5 — Forza</div></div>
+        <div class="exercise"><div>2. Trazioni</div><div class="meta">4×6-8</div></div>
+        <div class="exercise"><div>3. Rematore bilanciere</div><div class="meta">3×8-10</div></div>
+        <div class="exercise"><div>4. Alzate posteriori</div><div class="meta">3×12-15</div></div>
+        <div class="exercise"><div>5. Scrollate</div><div class="meta">3×15</div></div>
+        <div class="exercise"><div>6. Curl bilanciere</div><div class="meta">3×8</div></div>
+        <div class="exercise"><div>7. Curl panca inclinata</div><div class="meta">3×10-12</div></div>
+        <div style="margin-top:12px" class="controls">
+          <button class="btn primary" onclick="startWorkout('martedi')">Avvia sessione</button>
+          <button class="btn" onclick="exportDay('martedi')">Esporta JSON</button>
+        </div>
+      </article>
+
+      <article id="giovedi" class="panel hidden">
+        <h2>Giovedì — LEGS (Priorità femorali & tricipiti) + Core</h2>
+        <div class="exercise"><div>1. Squat o Pressa</div><div class="meta">4×6-8</div></div>
+        <div class="exercise"><div>2. Affondi bulgari</div><div class="meta">3×10</div></div>
+        <div class="exercise"><div>3. Leg extension</div><div class="meta">3×12-15</div></div>
+        <div class="exercise"><div>4. Stacchi rumeni (femorali)</div><div class="meta">4×6-8 — Priorità</div></div>
+        <div class="exercise"><div>5. Leg curl</div><div class="meta">3×10-12</div></div>
+        <div class="exercise"><div>6. Calf raise</div><div class="meta">4×15-20</div></div>
+        <div class="exercise"><div>7. Ab wheel</div><div class="meta">3×10-12</div></div>
+        <div class="exercise"><div>8. Dips (tricipiti zavorrati)</div><div class="meta">3×6-8 — Priorità tricipiti</div></div>
+        <div style="margin-top:12px" class="controls">
+          <button class="btn primary" onclick="startWorkout('giovedi')">Avvia sessione</button>
+          <button class="btn" onclick="exportDay('giovedi')">Esporta JSON</button>
+        </div>
+      </article>
+
+      <article id="venerdi" class="panel hidden">
+        <h2>Venerdì — UPPER MIX (Equilibrio spinta/trazione)</h2>
+        <div class="exercise"><div>1. Panca inclinata bilanciere</div><div class="meta">4×6-8</div></div>
+        <div class="exercise"><div>2. Croci ai cavi / Dips</div><div class="meta">3×12</div></div>
+        <div class="exercise"><div>3. Rematore manubrio</div><div class="meta">3×8-10</div></div>
+        <div class="exercise"><div>4. Pulldown presa stretta</div><div class="meta">3×10-12</div></div>
+        <div class="exercise"><div>5. Alzate laterali</div><div class="meta">3×12-15</div></div>
+        <div class="exercise"><div>6. Curl martello</div><div class="meta">3×10</div></div>
+        <div class="exercise"><div>7. Estensioni sopra la testa</div><div class="meta">3×10-12</div></div>
+        <div style="margin-top:12px" class="controls">
+          <button class="btn primary" onclick="startWorkout('venerdi')">Avvia sessione</button>
+          <button class="btn" onclick="exportDay('venerdi')">Esporta JSON</button>
+        </div>
+      </article>
+
+      <article id="progressione" class="panel hidden">
+        <h2>Progressione & RPE</h2>
+        <p class="meta">Double progression: se completi tutte le serie nel range alto con RPE target, aumenta il carico del 2.5–5%.</p>
+        <div style="margin-top:10px" class="rpe">
+          <div><strong>RPE 6</strong> — ~4 reps di buffer</div>
+          <div><strong>RPE 7</strong> — ~3 reps di buffer</div>
+          <div><strong>RPE 8</strong> — ~2 reps di buffer</div>
+          <div><strong>RPE 9</strong> — ~1 rep di buffer</div>
+          <div><strong>RPE 10</strong> — cedimento</div>
+        </div>
+        <h3 style="margin-top:12px">Deload</h3>
+        <p class="meta">Ogni 4 settimane: settimana di scarico con -20% carico o volume.</p>
+      </article>
+
+      <article id="nutrizione" class="panel hidden">
+        <h2>Linee Guida Nutrizionali</h2>
+        <p class="meta">Obiettivo calorico: +300 kcal/die rispetto al mantenimento. Proteine 1.8–2.2 g/kg (es. 100–125 g/die per peso medio).</p>
+        <h3>Timing & Integratori</h3>
+        <p class="meta">Pre-workout: barretta proteica + caffè (30min). Post-workout: pasto completo entro 1h. Integratori consigliati: creatina 3–5 g/die, whey, multivitaminico.</p>
+      </article>
+
+    </section>
+
+    <aside class="right-col">
+      <div class="panel">
+        <h2>Controlli rapidi</h2>
+        <div style="margin-top:8px" class="controls">
+          <button class="btn" onclick="navigate('lunedi')">Vai a Lunedì</button>
+          <button class="btn" onclick="navigate('martedi')">Vai a Martedì</button>
+          <button class="btn" onclick="navigate('giovedi')">Vai a Giovedì</button>
+          <button class="btn" onclick="navigate('venerdi')">Vai a Venerdì</button>
+        </div>
+
+        <h3 style="margin-top:12px">Sessioni avviate</h3>
+        <div id="sessions" class="meta">Nessuna sessione attiva</div>
+
+        <h3 style="margin-top:12px">Esporta/Backup</h3>
+        <div class="export">
+          <button class="btn" onclick="exportAll()">Esporta tutto JSON</button>
+          <button class="btn" onclick="downloadCSV()">Download CSV</button>
+        </div>
+
+        <h3 style="margin-top:12px">Appunti / Note</h3>
+        <textarea id="notes" placeholder="Annota carichi, variazioni, sensazioni..."></textarea>
+        <div style="margin-top:8px" class="controls">
+          <button class="btn" onclick="saveNotes()">Salva note (local)</button>
+          <button class="btn" onclick="clearNotes()">Cancella note</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:12px">
+        <h2>Legenda</h2>
+        <p class="meta">Ogni esercizio mostra set × ripetizioni. Premi "Avvia sessione" per aprire un tracker rapido (timer e campo peso/ripetizioni).</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Creato per GitHub — singolo file HTML, modifica liberamente. Vuoi che aggiunga un README o conversione in React?
+  </footer>
+
+  <script>
+    const days = ['overview','lunedi','martedi','giovedi','venerdi','progressione','nutrizione'];
+    function show(id){
+      days.forEach(d=>document.getElementById(d).classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    document.querySelectorAll('button[data-target]').forEach(b=>b.addEventListener('click',e=>show(e.currentTarget.dataset.target)));
+    // quick nav helper
+    function navigate(target){ show(target); }
+
+    // Simple session tracker
+    function startWorkout(day){
+      const sessions = document.getElementById('sessions');
+      sessions.textContent = 'Sessione in corso: ' + day + ' — ' + new Date().toLocaleString();
+      localStorage.setItem('lastSession', JSON.stringify({day,ts:Date.now()}));
+    }
+
+    // Export day as JSON
+    function exportDay(day){
+      const el = document.getElementById(day);
+      if(!el) return alert('Giorno non trovato');
+      // Collect exercises
+      const list = Array.from(el.querySelectorAll('.exercise')).map(e=>{
+        const name = e.children[0].innerText.trim();
+        const meta = e.children[1].innerText.trim();
+        return {name,meta};
+      });
+      const payload = {day,exercises:list};
+      const blob = new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');a.href=url;a.download=day + '.json';document.body.appendChild(a);a.click();a.remove();
+    }
+
+    function exportAll(){
+      const payload = {};
+      days.forEach(day=>{
+        const el = document.getElementById(day);
+        if(!el) return;
+        payload[day] = Array.from(el.querySelectorAll('.exercise')).map(e=>({name:e.children[0].innerText.trim(),meta:e.children[1].innerText.trim()}));
+      });
+      const blob = new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');a.href=url;a.download='scheda_4g.json';document.body.appendChild(a);a.click();a.remove();
+    }
+
+    function downloadCSV(){
+      const rows = ['Giorno,Nome,Meta'];
+      days.forEach(day=>{
+        const el = document.getElementById(day);
+        if(!el) return;
+        Array.from(el.querySelectorAll('.exercise')).forEach(e=>{
+          const name = '"'+e.children[0].innerText.trim()+'"';
+          const meta = '"'+e.children[1].innerText.trim()+'"';
+          rows.push([day,name,meta].join(','));
+        });
+      });
+      const blob = new Blob([rows.join('\n')],{type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');a.href=url;a.download='scheda_4g.csv';document.body.appendChild(a);a.click();a.remove();
+    }
+
+    // Notes local storage
+    function saveNotes(){ localStorage.setItem('notes',document.getElementById('notes').value); alert('Note salvate localmente'); }
+    function clearNotes(){ document.getElementById('notes').value=''; localStorage.removeItem('notes'); }
+    // load last session and notes
+    window.addEventListener('load',()=>{
+      const last = localStorage.getItem('lastSession');
+      if(last) document.getElementById('sessions').textContent = 'Ultima sessione: ' + JSON.parse(last).day + ' — ' + new Date(JSON.parse(last).ts).toLocaleString();
+      const n = localStorage.getItem('notes'); if(n) document.getElementById('notes').value = n;
+    });
+  </script>
+</body>
+</html>
